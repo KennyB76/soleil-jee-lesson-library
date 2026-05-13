@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AP Calc AB Notes: Volumes of Revolution & Cross Sections — Soleil Jee 2026-04-29</title>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  startup: { ready: () => { MathJax.startup.defaultReady(); } }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+<style>
+/* ===== base-print.css ===== */
+@page { size: letter; margin: 0.5in; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fafafa; }
+body { font-family: 'Century Schoolbook', 'Times New Roman', serif; color: #000; }
+.page { max-width: 760px; margin: 0 auto; padding: 70px 50px 40px 50px; background: #fff; }
+.page-break { page-break-before: always; break-before: page; }
+@media print {
+  html, body { background: #fff; }
+  .page { max-width: none; padding: 0.7in 0.6in 0.5in 0.6in; margin: 0; box-shadow: none; }
+  .problem, .answer-block, .reminder, .parent-note, .example, .word-problem, .concept-box, .method-card, .callout, .figure-block {
+    page-break-inside: avoid; break-inside: avoid;
+  }
+  .part-header, .directions, .problem-header, h1, h2, h3 { page-break-after: avoid; break-after: avoid; }
+  .page-break { page-break-before: always; break-before: page; }
+}
+
+/* ===== theme-girl.css ===== */
+:root {
+  --color-primary: #c2185b;
+  --color-primary-dark: #880e4f;
+  --color-accent: #7b1fa2;
+  --color-header-border: #c2185b;
+  --color-final-answer: #2e7d32;
+  --color-warning: #d84315;
+  --color-parent-note: #6a1b9a;
+  --color-tag-bg: transparent;
+  --color-tag-border: #c2185b;
+  --color-tag-text: #c2185b;
+  --color-muted: #555;
+  --color-rule: #ccc;
+}
+
+/* ===== level-high.css ===== */
+body { font-family: 'Source Serif Pro','Georgia','Times New Roman',serif; font-size: 10.5pt; line-height: 1.55; }
+h1, h2, h3, .part-header { font-family: 'Libre Baskerville','Georgia',serif; }
+
+.header { text-align: center; padding-bottom: 10px; margin-bottom: 16px; border-bottom: 2px solid var(--color-header-border); }
+.school-name { font-size: 9pt; letter-spacing: 4px; color: var(--color-primary); font-weight: bold; }
+.subject-tag { display: inline-block; padding: 2px 10px; font-size: 8pt; letter-spacing: 2px; margin: 5px 3px 7px 3px; font-weight: bold; border: 1.5px solid var(--color-primary); color: var(--color-primary); }
+h1 { font-size: 16pt; margin: 6px 0 8px 0; font-weight: bold; line-height: 1.3; }
+.info { display: flex; justify-content: space-between; font-size: 10pt; margin-top: 6px; }
+.standard { font-size: 8pt; font-style: italic; margin-top: 4px; color: var(--color-muted); }
+
+.part-header { font-size: 13pt; font-weight: bold; color: var(--color-primary); margin: 22px 0 6px 0; padding-bottom: 3px; border-bottom: 1.5px solid var(--color-primary); }
+.directions { font-size: 10pt; font-style: italic; color: #333; margin-bottom: 12px; line-height: 1.5; }
+.directions strong { color: #000; font-style: normal; }
+
+.problem { margin: 14px 0; font-size: 10.5pt; line-height: 1.6; padding-left: 8px; border-left: 3px solid var(--color-primary); }
+.q-num { display: inline-block; min-width: 26px; font-weight: bold; color: var(--color-primary); }
+.work-space { min-height: 110px; margin-left: 24px; margin-top: 6px; }
+
+.concept-box { border: 1.5px solid var(--color-accent); padding: 10px 14px; margin: 12px 0; font-size: 10pt; border-left-width: 4px; }
+.concept-box .title { font-weight: bold; color: var(--color-accent); margin-bottom: 4px; font-size: 10.5pt; }
+
+.example { border: 2px solid var(--color-final-answer); padding: 12px 16px; margin: 14px 0; }
+.example-title { font-weight: bold; color: var(--color-final-answer); margin-bottom: 6px; font-size: 11pt; }
+.example-problem { font-style: italic; margin-bottom: 8px; padding: 6px 10px; border-left: 3px solid #bbb; background: #fafafa; }
+.example-solution { border-left: 3px solid var(--color-final-answer); padding-left: 12px; margin-top: 8px; font-size: 10pt; }
+.example-solution p { margin: 5px 0; }
+.final-answer { display: inline-block; border: 2px solid var(--color-final-answer); color: var(--color-final-answer); font-weight: bold; padding: 3px 10px; border-radius: 4px; margin-top: 6px; font-size: 10.5pt; }
+
+.method-card { border: 1.5px solid var(--color-primary); padding: 10px 14px; margin: 10px 0; }
+.method-card .label { font-weight: bold; color: var(--color-primary); font-size: 10.5pt; margin-bottom: 4px; }
+.method-card .formula { text-align: center; margin: 8px 0; font-size: 11pt; }
+.method-card .when { font-size: 9.5pt; color: #444; font-style: italic; }
+
+.analysis-table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 10pt; }
+.analysis-table th, .analysis-table td { border: 1.5px solid #333; padding: 6px 10px; text-align: left; vertical-align: top; }
+.analysis-table th { color: var(--color-primary); font-weight: bold; }
+
+.callout { border: 1.5px dashed var(--color-warning); padding: 8px 12px; margin: 12px 0; font-size: 10pt; color: #333; page-break-inside: avoid; break-inside: avoid; }
+.callout strong { color: var(--color-warning); }
+
+.figure-block { text-align: center; margin: 14px 0; page-break-inside: avoid; break-inside: avoid; }
+.figure-block svg { max-width: 380px; width: 100%; height: auto; }
+.figure-caption { font-size: 9.5pt; color: #555; margin-top: 4px; line-height: 1.4; }
+
+.footer { text-align: center; font-size: 8pt; color: #666; border-top: 1px solid var(--color-rule); margin-top: 24px; padding-top: 6px; }
+
+ol.answer-list { font-size: 10pt; line-height: 1.7; }
+ol.answer-list li { margin: 3px 0; }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+<!-- ============== HEADER ============== -->
+<div class="header">
+  <div class="school-name">NEWTON SCHOOL</div>
+  <div class="subject-tag">AP CALCULUS AB</div>
+  <h1>Volumes of Revolution &amp; Cross Sections — Disk, Washer, Shell, and Slicing</h1>
+  <div class="info">
+    <span><strong>Student:</strong> Soleil Jee</span>
+    <span><strong>Date:</strong> 2026-04-29</span>
+  </div>
+  <div class="standard"><strong>Standard:</strong> AP Calculus AB Topics 8.9–8.13 — Apply the definite integral to compute volumes of solids of revolution (disk &amp; washer methods) and solids with known cross sections.</div>
+</div>
+
+<!-- ============== BIG PICTURE ============== -->
+<div class="part-header">1. Big Picture — Why these methods exist</div>
+
+<div class="concept-box">
+<div class="title">The Slicing Idea</div>
+<p>Every volume problem in this chapter has the same skeleton:</p>
+<p style="text-align:center"><strong>Volume = $\displaystyle\int (\text{area of one slice})\,d(\text{thickness})$</strong></p>
+<p>Choose the slicing direction so each slice is a shape you already know — a <em>circle</em>, an <em>annulus</em> (washer), a <em>square</em>, or a <em>triangle</em>. The integral just adds them up.</p>
+</div>
+
+<div class="callout">
+<strong>Decision rule.</strong> Always slice <em>perpendicular</em> to the axis of revolution. If the region <em>touches</em> the axis, each slice is a <strong>disk</strong>. If there is a gap between the region and the axis, each slice is a <strong>washer</strong>.
+</div>
+
+<!-- ============== METHOD CARDS ============== -->
+<div class="part-header">2. The Two Revolution Methods</div>
+
+<div class="method-card">
+<div class="label">Disk Method &nbsp; (slice ⟂ axis, no hole)</div>
+<div class="formula">$\displaystyle V = \pi \int_{a}^{b} \big[R(x)\big]^{2}\,dx$</div>
+<div class="when">Use when the region <em>touches</em> the axis of revolution (no gap). $R(x)$ = distance from the axis to the outer boundary of the region.</div>
+</div>
+
+<div class="method-card">
+<div class="label">Washer Method &nbsp; (slice ⟂ axis, with hole)</div>
+<div class="formula">$\displaystyle V = \pi \int_{a}^{b} \Big(\big[R(x)\big]^{2} - \big[r(x)\big]^{2}\Big)\,dx$</div>
+<div class="when">Use when there is a gap between the region and the axis. $R$ = outer radius (axis to far edge), $r$ = inner radius (axis to near edge). <strong>Square first, then subtract</strong> — never $(R-r)^{2}$.</div>
+</div>
+
+<div class="callout">
+<strong>Variable choice.</strong> If the axis is horizontal (the $x$-axis or a line $y=k$) → integrate in $x$ using vertical functions $y=f(x)$. If the axis is vertical (the $y$-axis or a line $x=k$) → solve curves for $x$ in terms of $y$ and integrate in $y$.
+</div>
+
+<div class="callout">
+<strong>Axis ≠ coordinate axis?</strong> If revolving about $y = 2$ instead of the $x$-axis, the radius becomes $|2 - f(x)|$, not just $f(x)$. Always re-measure the radius from the actual axis.
+</div>
+
+<!-- ============== WORKED EXAMPLES (from today's lecture) ============== -->
+<div class="part-header page-break">3. Worked Examples — Today's Region (4 Axes)</div>
+
+<div class="directions">
+<strong>Setup.</strong> Region $\mathcal{R}$ is bounded by $y = \sqrt{x}$, the line $y = 2$, and $x = 0$.
+Sketch it: it sits in the first quadrant, with $\sqrt{x}$ rising from the origin and capped by $y = 2$ at $x = 4$. We will revolve $\mathcal{R}$ about <strong>four different axes</strong>.
+</div>
+
+<!-- Region & 4 axes figure -->
+<div class="figure-block">
+<svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg">
+  <!-- Shaded region: above curve, below y=2, right of y-axis -->
+  <path d="M 40,180 L 40,52 L 240,52 L 215,60.3 L 190,69.2 L 165,78.8 L 140,89.5 L 115,101.6 L 90,116 L 65,134.75 L 40,180 Z"
+        fill="#fce4ec" stroke="none"/>
+
+  <!-- Axis y = 2 (dashed) -->
+  <line x1="40" y1="52" x2="290" y2="52" stroke="#7b1fa2" stroke-dasharray="5,3" stroke-width="1.3"/>
+  <text x="252" y="48" font-size="10" fill="#7b1fa2" font-style="italic">y = 2</text>
+
+  <!-- Axis x = 4 (dashed) -->
+  <line x1="240" y1="30" x2="240" y2="215" stroke="#7b1fa2" stroke-dasharray="5,3" stroke-width="1.3"/>
+  <text x="244" y="40" font-size="10" fill="#7b1fa2" font-style="italic">x = 4</text>
+
+  <!-- Coordinate axes (also two of the rotation axes) -->
+  <line x1="40" y1="20" x2="40" y2="215" stroke="#222" stroke-width="1.5"/>
+  <line x1="20" y1="180" x2="305" y2="180" stroke="#222" stroke-width="1.5"/>
+  <polygon points="40,20 36,28 44,28" fill="#222"/>
+  <polygon points="305,180 297,176 297,184" fill="#222"/>
+  <text x="28" y="22" font-size="11" font-weight="bold">y</text>
+  <text x="307" y="184" font-size="11" font-weight="bold">x</text>
+
+  <!-- Curve y = sqrt(x) -->
+  <polyline points="40,180 52.5,148 65,134.75 77.5,124.6 90,116 102.5,108.7 115,101.6 127.5,95.5 140,89.5 152.5,84 165,78.8 177.5,73.9 190,69.2 202.5,64.7 215,60.3 227.5,56.1 240,52"
+            fill="none" stroke="#c2185b" stroke-width="2.2"/>
+  <text x="148" y="106" font-size="11" fill="#c2185b" font-style="italic">y = &#8730;x</text>
+
+  <!-- x-axis ticks -->
+  <line x1="90" y1="178" x2="90" y2="182" stroke="#222"/>
+  <text x="87" y="195" font-size="10">1</text>
+  <line x1="140" y1="178" x2="140" y2="182" stroke="#222"/>
+  <text x="137" y="195" font-size="10">2</text>
+  <line x1="190" y1="178" x2="190" y2="182" stroke="#222"/>
+  <text x="187" y="195" font-size="10">3</text>
+  <line x1="240" y1="178" x2="240" y2="182" stroke="#222"/>
+  <text x="237" y="195" font-size="10">4</text>
+  <text x="32" y="195" font-size="10">0</text>
+
+  <!-- y-axis ticks -->
+  <line x1="38" y1="116" x2="42" y2="116" stroke="#222"/>
+  <text x="24" y="120" font-size="10">1</text>
+  <line x1="38" y1="52" x2="42" y2="52" stroke="#222"/>
+  <text x="24" y="56" font-size="10">2</text>
+
+  <!-- Region label -->
+  <text x="92" y="86" font-size="15" fill="#880e4f" font-weight="bold" font-style="italic">R</text>
+</svg>
+<div class="figure-caption">
+Region $\mathcal{R}$ (shaded) and the four axes of revolution. Solid black = $x$-axis &amp; $y$-axis. Dashed purple = $y = 2$ and $x = 4$. The same region produces a different volume about each axis.
+</div>
+</div>
+
+<!-- Example A: about x-axis -->
+<div class="example">
+<div class="example-title">Example A — Revolve about the $x$-axis</div>
+<div class="example-problem">Find the volume of the solid generated by revolving $\mathcal{R}$ about the $x$-axis.</div>
+<div class="example-solution">
+<p><strong>Slice setup.</strong> Slice perpendicular to $x$-axis. Each slice is a <em>washer</em>: outer radius reaches up to $y=2$ (the cap), inner radius reaches up to $y=\sqrt{x}$ (the curve). Region runs $x \in [0,4]$.</p>
+<p>$\displaystyle V = \pi\int_{0}^{4}\Big[(2)^{2}-(\sqrt{x})^{2}\Big]\,dx = \pi\int_{0}^{4}(4-x)\,dx$</p>
+<p>$\displaystyle = \pi\Big[4x-\tfrac{x^{2}}{2}\Big]_{0}^{4} = \pi\big(16-8\big)$</p>
+<p><span class="final-answer">$V = 8\pi$</span></p>
+</div>
+</div>
+
+<!-- Example B: about y-axis -->
+<div class="example">
+<div class="example-title">Example B — Revolve about the $y$-axis</div>
+<div class="example-problem">Same region $\mathcal{R}$ (bounded by $y=\sqrt{x}$, $y=2$, $x=0$ — the area <em>above</em> the curve, below the cap, hugging the $y$-axis), revolved about the $y$-axis.</div>
+<div class="example-solution">
+<p><strong>Switch to $y$.</strong> The axis is vertical, so use horizontal slices and integrate in $y$. Solve the curve for $x$: $y = \sqrt{x} \Rightarrow x = y^{2}$.</p>
+<p><strong>Slice description.</strong> At height $y \in [0,2]$, the region runs from $x=0$ (the $y$-axis itself) out to $x = y^{2}$ (the curve). The region <em>touches</em> the axis of revolution → <strong>disk</strong> method, no inner radius.</p>
+<p>Disk radius: $R(y) = y^{2}$.</p>
+<p>$\displaystyle V = \pi\int_{0}^{2}\big(y^{2}\big)^{2}\,dy = \pi\int_{0}^{2}y^{4}\,dy = \pi\Big[\tfrac{y^{5}}{5}\Big]_{0}^{2} = \pi\cdot\tfrac{32}{5}$</p>
+<p><span class="final-answer">$V = \dfrac{32\pi}{5}$</span></p>
+</div>
+</div>
+
+<!-- Example C: about y = 2 -->
+<div class="example">
+<div class="example-title">Example C — Revolve about the line $y = 2$</div>
+<div class="example-problem">Region above the curve, bounded by $y=\sqrt{x}$, $y=2$, $x=0$. Revolve about $y=2$.</div>
+<div class="example-solution">
+<p><strong>Radius from axis.</strong> Distance from axis $y=2$ to the curve $y=\sqrt{x}$ is $\,2-\sqrt{x}$. The region <em>touches</em> $y=2$ on top, so this is a <strong>disk method</strong> (no inner radius).</p>
+<p>$\displaystyle V = \pi\int_{0}^{4}\big(2-\sqrt{x}\big)^{2}\,dx = \pi\int_{0}^{4}\big(4-4\sqrt{x}+x\big)\,dx$</p>
+<p>$\displaystyle = \pi\Big[4x - \tfrac{8}{3}x^{3/2} + \tfrac{x^{2}}{2}\Big]_{0}^{4} = \pi\Big(16 - \tfrac{64}{3} + 8\Big) = \pi\cdot\tfrac{8}{3}$</p>
+<p><span class="final-answer">$V = \dfrac{8\pi}{3}$</span></p>
+</div>
+</div>
+
+<!-- Example D: about x = 4 -->
+<div class="example">
+<div class="example-title">Example D — Revolve about the line $x = 4$</div>
+<div class="example-problem">Same region, revolve about $x = 4$.</div>
+<div class="example-solution">
+<p><strong>Switch to $y$.</strong> Use horizontal washers, $y \in [0,2]$. Radius from $x=4$ to the curve $x=y^{2}$ is $\,4-y^{2}$ (outer reach), and from $x=4$ to $x=0$ is $4$ (inner reach is actually $0$ — the region extends all the way to $x=0$).</p>
+<p>Outer radius: $R(y) = 4 - 0 = 4$. Inner radius: $r(y) = 4 - y^{2}$.</p>
+<p>$\displaystyle V = \pi\int_{0}^{2}\Big[4^{2} - (4-y^{2})^{2}\Big]\,dy = \pi\int_{0}^{2}\big(16 - 16 + 8y^{2} - y^{4}\big)\,dy$</p>
+<p>$\displaystyle = \pi\int_{0}^{2}\big(8y^{2} - y^{4}\big)\,dy = \pi\Big[\tfrac{8y^{3}}{3} - \tfrac{y^{5}}{5}\Big]_{0}^{2} = \pi\Big(\tfrac{64}{3} - \tfrac{32}{5}\Big) = \pi\cdot\tfrac{224}{15}$</p>
+<p><span class="final-answer">$V = \dfrac{224\pi}{15}$</span></p>
+</div>
+</div>
+
+<!-- ============== SUMMARY TABLE ============== -->
+<div class="part-header">4. Same Region, Four Axes — Summary</div>
+
+<table class="analysis-table">
+<thead>
+<tr><th>Axis</th><th>Method</th><th>Setup</th><th>Volume</th></tr>
+</thead>
+<tbody>
+<tr><td>$x$-axis</td><td>Washer</td><td>$\pi\int_{0}^{4}(4-x)\,dx$</td><td>$8\pi$</td></tr>
+<tr><td>$y$-axis</td><td>Disk (in $y$)</td><td>$\pi\int_{0}^{2}y^{4}\,dy$</td><td>$\dfrac{32\pi}{5}$</td></tr>
+<tr><td>$y = 2$</td><td>Disk</td><td>$\pi\int_{0}^{4}(2-\sqrt{x})^{2}\,dx$</td><td>$\dfrac{8\pi}{3}$</td></tr>
+<tr><td>$x = 4$</td><td>Washer (in $y$)</td><td>$\pi\int_{0}^{2}\big(16-(4-y^{2})^{2}\big)\,dy$</td><td>$\dfrac{224\pi}{15}$</td></tr>
+</tbody>
+</table>
+
+<div class="callout">
+<strong>Pattern.</strong> The same 2-D region produces <em>four different</em> volumes depending on the axis. Always (1) draw the region, (2) draw the axis as a dashed line, (3) ask "does the region touch the axis?" — that decides disk vs washer.
+</div>
+
+<!-- ============== CROSS SECTIONS ============== -->
+<div class="part-header page-break">5. Solids with Known Cross Sections (no revolution)</div>
+
+<div class="concept-box">
+<div class="title">When the slice shape is given to you</div>
+<p>Sometimes there's no rotation at all. You're handed a base region $\mathcal{R}$ and told the cross sections perpendicular to an axis are <em>squares</em>, <em>semicircles</em>, or <em>equilateral triangles</em>. The recipe:</p>
+<p style="text-align:center">$\displaystyle V = \int_{a}^{b} A(x)\,dx \quad\text{where}\quad A(x) = \text{area of slice at }x.$</p>
+<p>The "side length" or "diameter" of each slice equals the <em>vertical width</em> of the base region at that $x$.</p>
+</div>
+
+<div style="font-size:10pt; margin: 10px 0">
+Common slice-area formulas (let $s$ = vertical extent of base region at $x$):
+<table class="analysis-table" style="margin-top:6px">
+<tr><th>Slice shape</th><th>Side / diameter relation</th><th>Area $A(x)$</th></tr>
+<tr><td>Circle (disk), diameter on base</td><td>diameter $= s$, radius $= s/2$</td><td>$\dfrac{\pi}{4}s^{2}$</td></tr>
+<tr><td>Square, base on base plane</td><td>side $= s$</td><td>$s^{2}$</td></tr>
+<tr><td>Square, diagonal on base plane</td><td>diagonal $= s$, side $= s/\sqrt{2}$</td><td>$\dfrac{s^{2}}{2}$</td></tr>
+<tr><td>Equilateral triangle, base on base plane</td><td>side $= s$</td><td>$\dfrac{\sqrt{3}}{4}s^{2}$</td></tr>
+<tr><td>Semicircle, diameter on base plane</td><td>diameter $= s$</td><td>$\dfrac{\pi}{8}s^{2}$</td></tr>
+</table>
+</div>
+
+<!-- Cross-section base region figure -->
+<div class="figure-block">
+<svg viewBox="0 0 280 255" xmlns="http://www.w3.org/2000/svg">
+  <!-- Region (below curve, above x-axis, left of x=1) -->
+  <path d="M 40 220 L 240 220 L 240 20 L 220 30.3 L 200 41.1 L 180 52.7 L 160 65.1 L 140 78.6 L 120 93.5 L 100 110.5 L 80 130.6 L 60 156.8 L 40 220 Z"
+        fill="#fce4ec" stroke="none"/>
+
+  <!-- Sample slice indicator (dashed vertical at x = 0.5) -->
+  <line x1="140" y1="220" x2="140" y2="78.6" stroke="#7b1fa2" stroke-dasharray="3,2" stroke-width="1.5"/>
+  <text x="146" y="155" font-size="9.5" fill="#7b1fa2" font-style="italic">side = &#8730;x</text>
+
+  <!-- Curve -->
+  <polyline points="40,220 60,156.8 80,130.6 100,110.5 120,93.5 140,78.6 160,65.1 180,52.7 200,41.1 220,30.3 240,20"
+            fill="none" stroke="#c2185b" stroke-width="2.2"/>
+  <text x="172" y="78" font-size="11" fill="#c2185b" font-style="italic">y = &#8730;x</text>
+
+  <!-- x = 1 boundary -->
+  <line x1="240" y1="20" x2="240" y2="220" stroke="#c2185b" stroke-width="1.8"/>
+  <text x="244" y="220" font-size="10" fill="#c2185b" font-style="italic">x = 1</text>
+
+  <!-- Coord axes -->
+  <line x1="40" y1="10" x2="40" y2="245" stroke="#222" stroke-width="1.5"/>
+  <line x1="20" y1="220" x2="265" y2="220" stroke="#222" stroke-width="1.5"/>
+  <polygon points="40,10 36,18 44,18" fill="#222"/>
+  <polygon points="265,220 257,216 257,224" fill="#222"/>
+  <text x="28" y="14" font-size="11" font-weight="bold">y</text>
+  <text x="267" y="224" font-size="11" font-weight="bold">x</text>
+
+  <!-- ticks -->
+  <line x1="240" y1="218" x2="240" y2="222" stroke="#222"/>
+  <text x="237" y="235" font-size="10">1</text>
+  <text x="32" y="235" font-size="10">0</text>
+  <line x1="38" y1="20" x2="42" y2="20" stroke="#222"/>
+  <text x="24" y="24" font-size="10">1</text>
+
+  <!-- Region label -->
+  <text x="78" y="200" font-size="13" fill="#880e4f" font-weight="bold" font-style="italic">base R</text>
+</svg>
+<div class="figure-caption">
+Base region for Examples E &amp; F. Each cross section perpendicular to the $x$-axis is built on the dashed segment at that $x$ — its side length (or diameter) equals the segment length, $\sqrt{x}$.
+</div>
+</div>
+
+<!-- Example E: cross-section walkthrough -->
+<div class="example">
+<div class="example-title">Example E — Square cross sections (from today's notes)</div>
+<div class="example-problem">The base of a solid is the region bounded by $y = \sqrt{x}$, $y = 0$, and $x = 1$. Cross sections perpendicular to the $x$-axis are <em>squares with bases in the $xy$-plane</em>. Find the volume.</div>
+<div class="example-solution">
+<p><strong>Step 1.</strong> Vertical extent at $x$: from $y=0$ to $y=\sqrt{x}$, so $s(x) = \sqrt{x}$.</p>
+<p><strong>Step 2.</strong> Square area: $A(x) = s^{2} = x$.</p>
+<p><strong>Step 3.</strong> Integrate over the base: $\displaystyle V = \int_{0}^{1} x\,dx = \tfrac{1}{2}$.</p>
+<p><span class="final-answer">$V = \dfrac{1}{2}$</span></p>
+</div>
+</div>
+
+<div class="example">
+<div class="example-title">Example F — Equilateral-triangle cross sections</div>
+<div class="example-problem">Same base ($y=\sqrt{x}$, $y=0$, $x=1$). Cross sections perpendicular to the $x$-axis are <em>equilateral triangles with bases in the $xy$-plane</em>. Find the volume.</div>
+<div class="example-solution">
+<p>$s(x) = \sqrt{x}$, so $\displaystyle A(x) = \tfrac{\sqrt{3}}{4}\,(\sqrt{x})^{2} = \tfrac{\sqrt{3}}{4}\,x$.</p>
+<p>$\displaystyle V = \int_{0}^{1}\tfrac{\sqrt{3}}{4}x\,dx = \tfrac{\sqrt{3}}{4}\cdot\tfrac{1}{2} = \tfrac{\sqrt{3}}{8}$</p>
+<p><span class="final-answer">$V = \dfrac{\sqrt{3}}{8}$</span></p>
+</div>
+</div>
+
+<!-- ============== PRACTICE PROBLEMS ============== -->
+<div class="part-header page-break">6. Practice Problems</div>
+
+<div class="directions">Set up <strong>and evaluate</strong> the integral. Show the slicing choice (disk / washer / shell / cross section) and the radius/height clearly. Answers on the last page.</div>
+
+<div class="problem">
+<span class="q-num">1.</span> Region bounded by $y = x^{2}$, $y = 0$, $x = 2$. Find the volume when revolved about the <strong>$x$-axis</strong>.
+<div class="work-space"></div>
+</div>
+
+<div class="problem">
+<span class="q-num">2.</span> Same region as #1. Revolve about the <strong>$y$-axis</strong>. (Hint: switch to $y$, solve $x = \sqrt{y}$, then washer.)
+<div class="work-space"></div>
+</div>
+
+<div class="problem">
+<span class="q-num">3.</span> Region bounded by $y = 2x$ and $y = x^{2}$. Revolve about the <strong>$x$-axis</strong>. (Find the intersection points first.)
+<div class="work-space"></div>
+</div>
+
+<div class="problem">
+<span class="q-num">4.</span> Region bounded by $y = 4 - x^{2}$ and $y = 0$. Revolve about the line <strong>$y = -1$</strong>. (Watch the radius — it is $f(x) - (-1) = f(x)+1$.)
+<div class="work-space"></div>
+</div>
+
+<div class="problem">
+<span class="q-num">5.</span> Region bounded by $y = \sqrt{x}$, $y = 0$, $x = 4$. Revolve about the line <strong>$x = 6$</strong>. (Hint: horizontal slices, washer in $y$.)
+<div class="work-space"></div>
+</div>
+
+<div class="problem">
+<span class="q-num">6.</span> The base of a solid is the region bounded by $y = 1 - x^{2}$ and the $x$-axis. Cross sections perpendicular to the $x$-axis are <strong>squares</strong>. Find the volume.
+<div class="work-space"></div>
+</div>
+
+<div class="problem">
+<span class="q-num">7.</span> The base of a solid is the disk $x^{2} + y^{2} \le 1$. Cross sections perpendicular to the $x$-axis are <strong>equilateral triangles</strong>. Find the volume.
+<div class="work-space"></div>
+</div>
+
+<div class="problem">
+<span class="q-num">8.</span> Region bounded by $y = e^{x}$, $y = 0$, $x = 0$, $x = 1$. Revolve about the $x$-axis. (Disk method.)
+<div class="work-space"></div>
+</div>
+
+<!-- ============== ANSWER STRIP ============== -->
+<div class="part-header page-break">Answers</div>
+
+<ol class="answer-list">
+<li>$V = \pi\int_{0}^{2}(x^{2})^{2}\,dx = \pi\cdot\dfrac{32}{5} = \dfrac{32\pi}{5}$</li>
+<li>Switch to $y$: $x = \sqrt{y}$, $y\in[0,4]$. Outer $R = 2$ ($y$-axis to line $x=2$), inner $r = \sqrt{y}$. $V = \pi\int_{0}^{4}\big(4 - y\big)\,dy = \pi\big(16 - 8\big) = 8\pi$</li>
+<li>Intersect at $x=0,2$. Washer: $V = \pi\int_{0}^{2}\big[(2x)^{2}-(x^{2})^{2}\big]\,dx = \pi\big(\tfrac{32}{3}-\tfrac{32}{5}\big) = \dfrac{64\pi}{15}$</li>
+<li>Disk with shifted radius: $V = \pi\int_{-2}^{2}\big[(4-x^{2}+1)^{2} - 1^{2}\big]\,dx = \pi\int_{-2}^{2}\big[(5-x^{2})^{2}-1\big]\,dx = \dfrac{1568\pi}{15}$</li>
+<li>Washer in $y$, $y\in[0,2]$: outer $R = 6 - y^{2}$ (from $x=6$ to curve $x=y^{2}$), inner $r = 6 - 4 = 2$. $V = \pi\int_{0}^{2}\big[(6-y^{2})^{2} - 4\big]\,dy = \pi\int_{0}^{2}\big(32 - 12y^{2} + y^{4}\big)\,dy = \pi\big(64 - 32 + \tfrac{32}{5}\big) = \dfrac{192\pi}{5}$</li>
+<li>$s = 1-x^{2}$, $A = (1-x^{2})^{2}$. $V = \int_{-1}^{1}(1-x^{2})^{2}\,dx = \dfrac{16}{15}$</li>
+<li>$s = 2\sqrt{1-x^{2}}$, $A = \tfrac{\sqrt{3}}{4}(2\sqrt{1-x^{2}})^{2} = \sqrt{3}(1-x^{2})$. $V = \sqrt{3}\int_{-1}^{1}(1-x^{2})\,dx = \dfrac{4\sqrt{3}}{3}$</li>
+<li>$V = \pi\int_{0}^{1}e^{2x}\,dx = \dfrac{\pi}{2}(e^{2}-1)$</li>
+</ol>
+
+<!-- ============== FOOTER ============== -->
+<div class="footer">
+Created by Newton School 2026-04-29 &copy; Copyright &nbsp;|&nbsp; AP Calc AB — Chapter 8 (Volumes)
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<!--
+  STUDENT PORTAL STANDARD (PDF popup)
+  Newton School / Live Classroom — Kenny portal v2 (2026-05-13)
+  Student: Soleil Jee
+  Theme: sunny gold (#f9a825 / #fffde7 / #e65100 / #fffef5)
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soleil Jee · Newton School Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --student: #f9a825;
+    --student-soft: #fffde7;
+    --student-deep: #e65100;
+    --ink: #1a1a1a;
+    --ink-soft: #555;
+    --paper: #ffffff;
+    --bg: #fffef5;
+    --line: #e8e8e8;
+    --serif: 'Playfair Display', 'Noto Serif KR', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.6; }
+  body.modal-open { overflow: hidden; }
+  .container { max-width: 680px; margin: 0 auto; background: var(--paper); box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+  .masthead { text-align: center; padding: 48px 32px 24px; border-bottom: 3px double var(--student); }
+  .masthead .school { font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--student-deep); font-weight: 600; margin-bottom: 12px; }
+  .masthead h1 { font-family: var(--serif); font-size: 42px; font-weight: 700; line-height: 1.1; margin-bottom: 6px; }
+  .masthead .subtitle { font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--ink-soft); }
+  .masthead .info { margin-top: 18px; font-size: 12px; color: var(--ink-soft); letter-spacing: 0.05em; }
+  .masthead .info span { margin: 0 8px; }
+  section { padding: 28px 32px; border-bottom: 1px solid var(--line); }
+  section .label { font-size: 10px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--student-deep); font-weight: 600; margin-bottom: 8px; }
+  section h2 { font-family: var(--serif); font-size: 24px; font-weight: 700; margin-bottom: 12px; line-height: 1.2; }
+
+  /* Timeline */
+  ul.timeline { list-style: none; padding-left: 16px; border-left: 2px solid var(--student); }
+  ul.timeline li { padding: 10px 0 10px 16px; position: relative; font-size: 13px; display: flex; align-items: baseline; gap: 0; flex-wrap: wrap; }
+  ul.timeline li::before { content: ""; position: absolute; left: -22px; top: 16px; width: 8px; height: 8px; border-radius: 50%; background: var(--student); }
+  ul.timeline .date { font-weight: 600; color: var(--student-deep); margin-right: 8px; white-space: nowrap; flex-shrink: 0; }
+  .popup-link { font-weight: 500; color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; transition: all 0.15s; cursor: pointer; }
+  .popup-link:hover { color: var(--student-deep); border-bottom-color: var(--student); }
+  .pdf-badge { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; background: var(--student-soft); color: var(--student-deep); border-radius: 3px; padding: 1px 5px; vertical-align: middle; }
+  .onenote-badge { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; background: #f3e5f5; color: #7b1fa2; border-radius: 3px; padding: 1px 5px; vertical-align: middle; }
+  .final-badge { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; background: var(--student-soft); color: var(--student-deep); border: 1px solid var(--student); border-radius: 3px; padding: 1px 5px; vertical-align: middle; }
+  .plain-label { font-weight: 500; color: var(--ink); }
+
+  .teacher-note { background: var(--bg); padding: 16px 20px; border-radius: 8px; border-left: 3px solid var(--student); font-style: italic; color: var(--ink); font-size: 14px; line-height: 1.7; }
+
+  footer { text-align: center; padding: 32px; font-size: 11px; color: var(--ink-soft); }
+  footer .copyright { margin-top: 8px; font-style: italic; }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(20,15,10,0.78);
+    display: none; align-items: center; justify-content: center;
+    z-index: 1000; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 12px; width: 92vw; max-width: 1100px;
+    height: 92vh; display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .modal-header {
+    padding: 10px 16px; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--serif); font-size: 14px; color: var(--ink-soft);
+    flex-shrink: 0;
+  }
+  .modal-header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .modal-title { font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .modal-esc { font-size: 11px; color: var(--ink-soft); opacity: 0.6; white-space: nowrap; }
+  .modal-close {
+    background: transparent; border: none; font-size: 22px; cursor: pointer;
+    color: var(--ink-soft); padding: 0 6px; flex-shrink: 0; line-height: 1;
+  }
+  .modal-close:hover { color: var(--student-deep); }
+  .modal-iframe { flex: 1; border: none; width: 100%; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="masthead">
+    <div class="school">Newton School</div>
+    <h1>Soleil Jee</h1>
+    <div class="subtitle">AP Physics 1 &amp; AP Calculus AB</div>
+    <div class="info">
+      <span>Grade 11</span>
+      <span>&middot;</span>
+      <span>Dwight-Englewood</span>
+      <span>&middot;</span>
+      <span>Mr. Kenny</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="label">Spring 2026 Timeline</div>
+    <h2>All Lessons &amp; Materials</h2>
+    <ul class="timeline">
+
+      <li>
+        <span class="date">5/11</span>
+        <a class="popup-link"
+           data-src="2026-05-11/SoleilJee-2026-05-11-APCalcAB_DerivativesAndIntegration_Homework.html">
+          AP Calc AB &mdash; Derivatives &amp; Integration Homework
+        </a>
+        <span class="pdf-badge">HTML</span>
+      </li>
+
+      <li>
+        <span class="date">5/6</span>
+        <span class="plain-label">Final Lesson &mdash; AP Season Wrap-up</span>
+        <span class="final-badge">FINAL</span>
+        <span class="onenote-badge">OneNote</span>
+      </li>
+
+      <li>
+        <span class="date">4/29</span>
+        <a class="popup-link"
+           data-src="2026-04-29/SoleilJee-2026-04-29-APCalcAB_Class-VolumesOfRevolutionAndCrossSections_Notes.pdf"
+           data-fallback="2026-04-29/SoleilJee-2026-04-29-APCalcAB_Class-VolumesOfRevolutionAndCrossSections_Notes.html">
+          AP Calc AB &mdash; Volumes of Revolution &amp; Cross-Sections
+        </a>
+        <span class="pdf-badge">PDF</span>
+      </li>
+
+      <li>
+        <span class="date">4/22</span>
+        <span class="plain-label">AP Physics 1 &mdash; Refraction &amp; Snell&rsquo;s Law</span>
+        <span class="onenote-badge">OneNote</span>
+      </li>
+
+      <li>
+        <span class="date">4/15</span>
+        <span class="plain-label">Lesson (material in OneNote)</span>
+        <span class="onenote-badge">OneNote</span>
+      </li>
+
+      <li>
+        <span class="date">4/8</span>
+        <span class="plain-label">AP Calc AB &mdash; Accumulation Integrals</span>
+        <span class="onenote-badge">OneNote</span>
+      </li>
+
+      <li>
+        <span class="date">4/5</span>
+        <span class="plain-label">AP Calc AB &mdash; Derivatives</span>
+        <span class="onenote-badge">OneNote</span>
+      </li>
+
+      <li>
+        <span class="date">4/1</span>
+        <span class="plain-label">Lesson (material in OneNote)</span>
+        <span class="onenote-badge">OneNote</span>
+      </li>
+
+      <li>
+        <span class="date">2/11</span>
+        <span class="plain-label">Helmet Catch &mdash; Physics Lab / Demo</span>
+        <span class="onenote-badge">OneNote</span>
+      </li>
+
+      <li>
+        <span class="date">2/6</span>
+        <span class="plain-label">AP Calc AB &mdash; Definite Integrals</span>
+        <span class="onenote-badge">OneNote</span>
+      </li>
+
+      <li>
+        <span class="date">1/21</span>
+        <span class="plain-label">Calculus &amp; Physics &mdash; Indefinite Integrals &amp; Work-Energy-Power</span>
+        <span class="onenote-badge">OneNote</span>
+      </li>
+
+      <li>
+        <span class="date">1/13</span>
+        <span class="plain-label">AP Calculus &mdash; 2023 FRQ #4</span>
+        <span class="onenote-badge">OneNote</span>
+      </li>
+
+      <li>
+        <span class="date">1/9</span>
+        <span class="plain-label">AP Physics 1 &mdash; Conservation of Energy</span>
+        <span class="onenote-badge">OneNote</span>
+      </li>
+
+      <li>
+        <span class="date">1/7</span>
+        <span class="plain-label">AP Calc AB &mdash; Optimization Problems</span>
+        <span class="onenote-badge">OneNote</span>
+      </li>
+
+    </ul>
+  </section>
+
+  <section>
+    <div class="teacher-note">
+      &ldquo;Thank you for the AP journey. &mdash; Kenny&rdquo;
+    </div>
+  </section>
+
+  <footer>
+    <div>Newton School &middot; Fort Lee, NJ</div>
+    <div class="copyright">&copy; 2026 &middot; Made with care for Soleil Jee</div>
+  </footer>
+</div>
+
+<!-- Shared Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <span class="modal-title" id="modalTitle"></span>
+        <span class="modal-esc">ESC to close</span>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    </div>
+    <iframe class="modal-iframe" id="modalIframe" src="about:blank"></iframe>
+  </div>
+</div>
+
+<script>
+  const overlay = document.getElementById('modalOverlay');
+  const iframe  = document.getElementById('modalIframe');
+  const title   = document.getElementById('modalTitle');
+
+  const openModal = (src, label) => {
+    iframe.src = src;
+    title.textContent = label;
+    overlay.classList.add('open');
+    document.body.classList.add('modal-open');
+  };
+
+  const closeModal = () => {
+    overlay.classList.remove('open');
+    document.body.classList.remove('modal-open');
+    iframe.src = 'about:blank';
+  };
+
+  document.querySelectorAll('.popup-link').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      openModal(a.dataset.src, a.textContent.trim());
+    });
+  });
+
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) closeModal();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+</body>
+</html>
